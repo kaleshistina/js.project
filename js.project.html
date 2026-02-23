@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniProject</title>
+</head>
+<body>
+
+    <style>
+        body{
+            margin: auto;
+            padding: auto;
+            background-color: rgb(175, 206, 206);
+        }
+
+        body {
+           margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgb(175, 206, 206);
+   
+}
+
+#setupForm {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: 320px;
+}
+
+label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+span {
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: block;
+    height: 15px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(0,0,0,0.1);
+    margin: 10px 0;
+}
+
+
+
+      
+    </style>
+
+    <form id="setupForm">
+
+        <label>Username:</label> <br>
+        <input type="text" id="username" placeholder="e.x Gamer99">
+        <span id="userFeedBack"></span> <br>
+        <hr>
+        <label>Phone:</label><br>
+        <input type="text" id="phone" placeholder="+383 49 ****">
+        <span id="phoneFeedBack"></span>
+
+
+
+    </form>
+
+
+    <script>
+      
+      const usernameRegex = /^[a-zA-Z0-9]{3,15}$/; //3 deri ne 15 karaktere, pa space
+      const phoneRegex = /^\d{3}-\d{2}-\d{6}$/;  //Formati KS number
+
+      const userInput = document.getElementById('username');
+      const userPhone = document.getElementById('phone');
+      
+
+      userInput.addEventListener('input', () =>{
+        if(usernameRegex.test(userInput.value)){
+            userInput.style.borderColor = "green";
+        } else{
+            userInput.style.borderColor = "red";
+        }
+
+   
+
+
+      });
+
+      
+      userPhone.addEventListener('input', () =>{
+        if(usernameRegex.test(userPhone.value)){
+            userPhone.style.borderColor = "green";
+        } else{
+            userPhone.style.borderColor = "red";
+        }
+
+
+
+      });
+
+    
+
+
+
+    </script>
+    
+</body>
+</html>
